@@ -1,0 +1,28 @@
+Here’s what that VEX snippet does—plain and simple:
+
+Parameters:
+
+seed_probability = chance each point becomes a seed (0–1).
+
+seed = random offset so results are reproducible but changeable.
+
+radius = how far a seed “reaches” to collect neighbors.
+
+group_name = name of the point group to fill.
+
+Step 1 — Pick seeds:
+For every point, it rolls rand(@ptnum + seed). If the value is below seed_probability, the point is a seed and gets i@is_seed = 1 (handy for debugging/visualizing). Otherwise it’s 0.
+
+Step 2 — Grow a group from seeds:
+Only seed points call nearpoints(0, @P, radius) to find all points within radius (including the seed itself) and add them to group_name via setpointgroup(..., 1, "set").
+
+Net effect:
+You get a single point group that is the union of all radius-neighborhoods around randomly chosen seeds—great for blotchy/clustered selections or masks.
+
+Notes:
+
+Deterministic for the same geometry + seed; changes if point numbers/topology change.
+
+Overlapping seeds just overlap the group (that’s fine).
+
+Ensure group_name isn’t empty; the group is created if it doesn’t exist.
